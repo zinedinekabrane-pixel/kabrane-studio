@@ -15,9 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23faf8f4'/%3E%3Crect x='3' y='9' width='26' height='16' rx='3' fill='none' stroke='%23c8a36a' stroke-width='1.6'/%3E%3Cpath d='M13 25A10 10 0 0 1 3 15M13 9a6 6 0 0 0 6 6' fill='none' stroke='%2313231f' stroke-width='1.8'/%3E%3C/svg%3E">
 <title>Kabra Ostschweiz – Websites und Betreuung aus Wil SG</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" data-kc-font="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: hell und warm, alles im Verhältnis 1 : 1,618 (Fibonacci-Abstände, Schriftstufen in √φ, Spalten im Goldenen Schnitt).
    Der Hero ist eine Bühne: eine alte Website verwandelt sich vor den Augen in eine neue.
@@ -1161,6 +1159,7 @@ footer{padding-bottom:calc(var(--s6) + 84px)}
 <style>[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>
+<script src="cookies.js"></script>
 
 <div id="page">
 <nav class="nav" aria-label="Hauptnavigation">
@@ -1971,6 +1970,8 @@ Veröffentlichen erlaubt: ${ok ? 'Ja' : 'Nein'}`;
   let fontsReady = null;
   function addFonts() {
     if (fontsReady) return fontsReady;
+    // Google-Schriften nur nach Zustimmung im Cookie-Hinweis; sonst Standardschrift
+    if (window.KabraCookies && !KabraCookies.erlaubt('schriften')) return Promise.resolve();
     const l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;600;700&family=Space+Mono:wght@400;700&family=VT323&display=swap';
