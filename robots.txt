@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zinedinekabrane-pixel.github.io/kabrane-studio/sitemap.xml
+
+User-agent: *
+Disallow: /entwurf-wunderwild/
